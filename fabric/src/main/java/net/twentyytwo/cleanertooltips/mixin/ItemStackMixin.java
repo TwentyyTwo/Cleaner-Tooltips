@@ -51,7 +51,7 @@ public abstract class ItemStackMixin {
     )
     private boolean hideDefaultAttributes(ItemStack instance, Consumer<Component> consumer,
                                           TooltipDisplay display, Player player) {
-        return !AttributeHelper.isViableForIcons();
+        return !AttributeHelper.canHideDefaultAttributes(instance);
     }
 
     // Add the mining speed to the end of the attributes

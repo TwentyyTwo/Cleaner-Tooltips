@@ -91,7 +91,7 @@ public class CleanerTooltipsNeoForge {
 
     @SubscribeEvent()
     public static void hideDefaultAttributes(GatherSkippedAttributeTooltipsEvent event) {
-        event.setSkipAll(AttributeHelper.isViableForIcons());
+        event.setSkipAll(AttributeHelper.canHideDefaultAttributes(event.getStack()));
     }
 
     @SubscribeEvent()

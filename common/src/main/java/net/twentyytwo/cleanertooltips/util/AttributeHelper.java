@@ -55,10 +55,16 @@ public class AttributeHelper {
     }
 
     public static boolean isViableForIcons() {
-        return Minecraft.getInstance().player != null && config.iconsEnabled && !Services.PLATFORM.isKeyDown();
+        return config.iconsEnabled && Minecraft.getInstance().player != null;
+    }
+
+    public static boolean canHideDefaultAttributes(ItemStack stack) {
+        return config.hideDefaultAttributes && isViableForIcons() && !Services.PLATFORM.isKeyDown()
+                && (!config.hideIfDisplayable || (hasAttributes(stack) || TooltipsUtil.hasDiggingSpeed(stack)));
     }
 
     public static boolean canAddIconAttributes(ItemStack stack) {
-        return isViableForIcons() && (hasAttributes(stack) || TooltipsUtil.hasDiggingSpeed(stack));
+        return isViableForIcons() && !(config.hideDefaultAttributes && Services.PLATFORM.isKeyDown())
+                && (hasAttributes(stack) || TooltipsUtil.hasDiggingSpeed(stack));
     }
 }

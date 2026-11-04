@@ -46,7 +46,7 @@ public abstract class ItemStackMixin {
                                 target = "Lnet/minecraft/world/item/ItemStack;addAttributeTooltips(Ljava/util/function/Consumer;Lnet/minecraft/world/entity/player/Player;)V"))
     private boolean hideDefaultAttributes(ItemStack instance,
                                           Consumer<Component> equipmentslotgroup, Player player) {
-        return !AttributeHelper.isViableForIcons();
+        return !AttributeHelper.canHideDefaultAttributes(instance);
     }
 
     // Add the mining speed to the end of the attributes

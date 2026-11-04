@@ -68,6 +68,42 @@ public class TooltipsClothConfig extends TooltipsConfig implements ConfigData {
                 .setSaveConsumer(newVal -> config.iconsEnabled = newVal)
                 .build();
 
+        BooleanListEntry hideDefaultAttributes = entryBuilder
+                .startBooleanToggle(translate("option.hideDefaultAttributes"), config.hideDefaultAttributes)
+                .setTooltip(translate("option.hideDefaultAttributes.tooltip"))
+                .setYesNoTextSupplier(TooltipsClothConfig::toggleOnOff)
+                .setDefaultValue(true)
+                .setRequirement(Requirement.isTrue(iconsEnabled))
+                .setSaveConsumer(newVal -> config.hideDefaultAttributes = newVal)
+                .build();
+
+        BooleanListEntry hideIfDisplayable = entryBuilder
+                .startBooleanToggle(translate("option.hideIfDisplayable"), config.hideIfDisplayable)
+                .setTooltip(translate("option.hideIfDisplayable.tooltip"))
+                .setYesNoTextSupplier(TooltipsClothConfig::toggleOnOff)
+                .setDefaultValue(false)
+                .setRequirement(Requirement.all(Requirement.isTrue(iconsEnabled), Requirement.isTrue(hideDefaultAttributes)))
+                .setSaveConsumer(newVal -> config.hideIfDisplayable = newVal)
+                .build();
+
+        ExtendedSliderEntry attributeGap = new ExtendedSliderEntry.Builder(entryBuilder, translate("option.attributeGap"),
+                config.attributeGap, 0, 20)
+                .setTooltip(translate("option.attributeGap.tooltip"))
+                .setDefaultValue(8)
+                .setSuffix(Component.literal("px"))
+                .setRequirement(Requirement.isTrue(iconsEnabled))
+                .setSaveConsumer(newVal -> config.attributeGap = newVal)
+                .build();
+
+        ExtendedSliderEntry innerGap = new ExtendedSliderEntry.Builder(entryBuilder, translate("option.innerGap"),
+                config.innerGap, 0, 20)
+                .setTooltip(translate("option.innerGap.tooltip"))
+                .setDefaultValue(3)
+                .setSuffix(Component.literal("px"))
+                .setRequirement(Requirement.isTrue(iconsEnabled))
+                .setSaveConsumer(newVal -> config.innerGap = newVal)
+                .build();
+
         BooleanListEntry comparisonEnabled = entryBuilder
                 .startBooleanToggle(translate("option.comparisonEnabled"), config.comparisonEnabled)
                 .setTooltip(translate("option.comparisonEnabled.tooltip"))
@@ -146,22 +182,6 @@ public class TooltipsClothConfig extends TooltipsConfig implements ConfigData {
                 .setSaveConsumer(newVal -> config.customOrder = newVal)
                 .build();
 
-        ExtendedSliderEntry attributeGap = new ExtendedSliderEntry.Builder(entryBuilder, translate("option.attributeGap"),
-                                                                     config.attributeGap, 0, 20)
-                .setTooltip(translate("option.attributeGap.tooltip"))
-                .setDefaultValue(8)
-                .setSuffix(Component.literal("px"))
-                .setSaveConsumer(newVal -> config.attributeGap = newVal)
-                .build();
-
-        ExtendedSliderEntry innerGap = new ExtendedSliderEntry.Builder(entryBuilder, translate("option.innerGap"),
-                                                                config.innerGap, 0, 20)
-                .setTooltip(translate("option.innerGap.tooltip"))
-                .setDefaultValue(3)
-                .setSuffix(Component.literal("px"))
-                .setSaveConsumer(newVal -> config.innerGap = newVal)
-                .build();
-
         EnumListEntry<GroupDisplay> groupDisplay = entryBuilder
                 .startEnumSelector(translate("option.groupDisplay"), GroupDisplay.class, config.groupDisplay)
                 .setTooltip(translate("option.groupDisplay.tooltip"))
@@ -169,9 +189,8 @@ public class TooltipsClothConfig extends TooltipsConfig implements ConfigData {
                 .setSaveConsumer(newVal -> config.groupDisplay = newVal)
                 .build();
 
-        SubCategoryListEntry renderCategory = entryBuilder
-                .startSubCategory(translate("subcategory.render"),
-                                  List.of(customOrder, groupDisplay, attributeGap, innerGap))
+        SubCategoryListEntry otherCategory = entryBuilder
+                .startSubCategory(translate("subcategory.other"), List.of(customOrder, groupDisplay))
                 .setRequirement(Requirement.isTrue(iconsEnabled))
                 .build();
 
@@ -193,7 +212,8 @@ public class TooltipsClothConfig extends TooltipsConfig implements ConfigData {
 
         addEntries(
                 configBuilder.getOrCreateCategory(translate("general")),
-                iconsEnabled, comparisonCategory, blacklistCategory, renderCategory, sharpness, miningSpeed
+                iconsEnabled, hideDefaultAttributes, hideIfDisplayable, attributeGap, innerGap,
+                comparisonCategory, blacklistCategory, otherCategory, empty, sharpness, miningSpeed
         );
 
         // --------------------------------------------------

@@ -24,21 +24,26 @@ public class TooltipsConfig {
 
     // -------------------- General --------------------- //
     public boolean iconsEnabled = true;
+    public boolean hideDefaultAttributes = true;
+    public boolean hideIfDisplayable = false;
+    public int attributeGap = 8;
+    public int innerGap = 3;
+
+    // Comparison settings
     public boolean comparisonEnabled = true;
     public boolean comparisonArrow = true;
     public boolean onlyCompareMutual = false;
+
+    // Blacklist settings
     public boolean hintEnabled = true;
-
-    public boolean customOrder = false;
-    public GroupDisplay groupDisplay = GroupDisplay.ROWS;
-
     public List<String> attributeIdBlacklist = Services.PLATFORM.isModLoaded("bettercombat")
             ? new ArrayList<>(List.of("minecraft:player.entity_interaction_range")) : new ArrayList<>();
     public List<String> modifierIdBlacklist = new ArrayList<>(List.of("minecraft:enchantment.efficiency/mainhand",
             "apotheosis:overworld/royalty_modifier_apothic_attributes.head_#"));
 
-    public int attributeGap = 8;
-    public int innerGap = 3;
+    // Other settings
+    public boolean customOrder = false;
+    public GroupDisplay groupDisplay = GroupDisplay.ROWS;
 
     public boolean sharpnessFix = true;
     public boolean miningSpeed = true;
@@ -56,20 +61,27 @@ public class TooltipsConfig {
     public Map<Integer, Integer> colorsStops = new LinkedHashMap<>(
             ImmutableMap.of(100, 0x55ff55, 50, 0xffaa00, 15, 0xff5555));
 
-    public enum Style {
-        DEFAULT, PERCENTAGE
-    }
-
-    public enum ColorMode {
-        DEFAULT, LINEAR, NATIVE
-    }
-
     public enum GroupDisplay {
-        ROWS, INLINE
+        ROWS,
+        INLINE
     }
 
     public enum Position {
-        INLINE, BELOW, BOTTOM
+        INLINE,
+        BELOW,
+        BOTTOM
+    }
+
+    public enum Style {
+        DEFAULT,
+        PERCENTAGE
+
+    }
+    public enum ColorMode {
+        DEFAULT,
+        LINEAR,
+        NATIVE
+
     }
 
     public record RegexLocation(String namespace, String regexPath) {

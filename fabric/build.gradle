@@ -25,6 +25,8 @@ dependencies {
     modCompileOnly "maven.modrinth:iceberg:7ITFAyW8"
 
     modCompileOnly "maven.modrinth:tooltip-overhaul:3U2WOhAw"
+
+    modCompileOnly "maven.modrinth:tiered-more:qHQ22hbo"
 }
 
 loom {

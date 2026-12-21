@@ -8,9 +8,10 @@
   "client": [
     "AttributeAccessor",
     "EditBoxAccessor",
-    "WeaponAttributeTooltipMixin",
+    "ReforgeScreenMixin",
+    "TitleBreakComponentMixin",
     "TooltipDecorMixin",
-    "TitleBreakComponentMixin"
+    "WeaponAttributeTooltipMixin"
   ],
   "server": [],
   "injectors": {

@@ -16,6 +16,8 @@ dependencies {
     compileOnly "maven.modrinth:iceberg:IMssx9du"
 
     compileOnly "maven.modrinth:tooltip-overhaul:4s26zfjH"
+
+    compileOnly "maven.modrinth:tiered-more:Pi5JPIRa"
 }
 
 neoForge {

@@ -13,6 +13,8 @@ dependencies {
 
     compileOnly "maven.modrinth:better-combat:3.2.2+26.2-neoforge"
     compileOnly "maven.modrinth:legendary-tooltips:1.6.2"
+
+    compileOnly "maven.modrinth:tooltip-overhaul:wzGCWrqp"
 }
 
 neoForge {

@@ -34,9 +34,7 @@ public abstract class BaseMapCell extends AbstractContainerEventHandler implemen
     public abstract void extractRenderState(GuiGraphicsExtractor graphics,
                                             int index, int y, int x,
                                             int entryWidth, int entryHeight,
-                                            int mouseX, int mouseY,
-                                            boolean isSelected,
-                                            float delta);
+                                            boolean isSelected);
 
     public void updateBounds(boolean expanded, int x, int y, int entryWidth, int entryHeight) {
     }

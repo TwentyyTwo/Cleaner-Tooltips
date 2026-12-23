@@ -105,15 +105,15 @@ public abstract class AbstractExtendedSlider extends AbstractSliderButton {
      * @return      fractional progress between 0 and 1, snapped to the nearest allowed value
      */
     private double snapToNearest(double value) {
-        if (this.stepSize <= 0d) return Mth.clamp(value, 0d, 1d);
+        if (this.stepSize <= 0d) return Math.clamp(value, 0d, 1d);
 
-        value = Mth.lerp(Mth.clamp(value, 0d, 1d), this.minValue, this.maxValue);
+        value = Mth.lerp(Math.clamp(value, 0d, 1d), this.minValue, this.maxValue);
         value = (this.stepSize * Math.round(value / this.stepSize));
 
         if (this.minValue > this.maxValue) {
-            value = Mth.clamp(value, this.maxValue, this.minValue);
+            value = Math.clamp(value, this.maxValue, this.minValue);
         } else {
-            value = Mth.clamp(value, this.minValue, this.maxValue);
+            value = Math.clamp(value, this.minValue, this.maxValue);
         }
 
         return Mth.map(value, this.minValue, this.maxValue, 0d, 1d);

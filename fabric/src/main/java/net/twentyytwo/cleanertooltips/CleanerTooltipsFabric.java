@@ -4,6 +4,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingContext;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallback;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
@@ -29,7 +30,7 @@ public class CleanerTooltipsFabric implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         CleanerTooltips.init();
-        KeyMappingHelper.registerKeyMapping(CleanerTooltips.HIDE_TOOLTIP);
+        KeyMappingHelper.registerKeyMapping(CleanerTooltips.HIDE_TOOLTIP, KeyMappingContext.IN_SCREEN);
 
         ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(
                 location("attribute_display.json"), new AttributeManager()

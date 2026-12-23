@@ -17,7 +17,7 @@ import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactori
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
-
+import net.neoforged.neoforge.client.settings.KeyConflictContext;
 import net.neoforged.neoforge.event.GatherSkippedAttributeTooltipsEvent;
 import net.twentyytwo.cleanertooltips.CleanerTooltips.IconAttributeComponent;
 import net.twentyytwo.cleanertooltips.CleanerTooltips.IconAttributeTooltip;
@@ -46,6 +46,7 @@ public class CleanerTooltipsNeoForge {
 
     @SubscribeEvent()
     public static void registerKeybind(RegisterKeyMappingsEvent event) {
+        CleanerTooltips.HIDE_TOOLTIP.setKeyConflictContext(KeyConflictContext.GUI);
         event.register(CleanerTooltips.HIDE_TOOLTIP);
     }
 

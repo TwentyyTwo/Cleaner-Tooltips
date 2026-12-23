@@ -24,14 +24,15 @@ neoForge {
 }
 
 dependencies {
-    compileOnly 'net.fabricmc:sponge-mixin:0.17.3+mixin.0.8.7'
+    compileOnly 'net.fabricmc:sponge-mixin:0.17.5+mixin.0.8.7'
     // fabric and neoforge both bundle mixinextras, so it is safe to use it in common
     compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:${mixin_extras_version}"))
 
     api "me.shedaniel.cloth:cloth-config-neoforge:${cloth_config_version}"
 
-    compileOnly "maven.modrinth:better-combat:3.2.2+26.3-neoforge"
-    compileOnly "maven.modrinth:legendary-tooltips:xCAAlTwR"
+    // Disabled because they aren't available on 26.4+ yet
+    // compileOnly "maven.modrinth:better-combat:3.2.2+26.3-neoforge"
+    // compileOnly "maven.modrinth:legendary-tooltips:xCAAlTwR"
 }
 
 configurations {

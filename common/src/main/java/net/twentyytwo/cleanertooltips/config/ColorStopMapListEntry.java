@@ -10,6 +10,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.gui.narration.NarrationTrigger;
 import net.minecraft.network.chat.Component;
 import net.twentyytwo.cleanertooltips.config.ColorStopMapListEntry.ColorStopMapCell;
 import net.twentyytwo.cleanertooltips.config.base.AbstractExtendedSlider;
@@ -18,6 +19,7 @@ import net.twentyytwo.cleanertooltips.config.base.AbstractMapListEntry;
 import org.apache.commons.lang3.StringUtils;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Collections;
 import java.util.List;
@@ -96,11 +98,10 @@ public class ColorStopMapListEntry extends AbstractMapListEntry<Integer, Integer
             this.sliderWidget = new Slider(0, 0, 152, 20, 0, 100, key);
             this.colorField = new EditBox(Minecraft.getInstance().font, 0, 0, 148, 18, Component.empty()) {
                 @Override
-                public void extractWidgetRenderState(@NotNull GuiGraphicsExtractor guiGraphics,
-                                                     int mouseX, int mouseY, float partialTick) {
+                public void extractWidgetRenderState(@NotNull GuiGraphicsExtractor guiGraphics) {
                     setFocused(isSelected && ColorStopMapCell.this.getFocused() == this);
                     textFieldPreRender(this);
-                    super.extractWidgetRenderState(guiGraphics, mouseX, mouseY, partialTick);
+                    super.extractWidgetRenderState(guiGraphics);
                 }
             };
             this.colorField.setValue(getHexColorString(value));
@@ -154,9 +155,7 @@ public class ColorStopMapListEntry extends AbstractMapListEntry<Integer, Integer
         public void extractRenderState(GuiGraphicsExtractor graphics,
                                        int index, int y, int x,
                                        int entryWidth, int entryHeight,
-                                       int mouseX, int mouseY,
-                                       boolean isSelected,
-                                       float delta) {
+                                       boolean isSelected) {
             int cellIndex = mapListEntry.cells.indexOf(this);
 
             this.downButton.active = mapListEntry.isEditable() && cellIndex < mapListEntry.cells.size() - 1;
@@ -183,11 +182,11 @@ public class ColorStopMapListEntry extends AbstractMapListEntry<Integer, Integer
             this.sliderWidget.setX(x);
             this.sliderWidget.setY(y);
 
-            this.downButton.extractRenderState(graphics, mouseX, mouseY, delta);
-            this.upButton.extractRenderState(graphics, mouseX, mouseY, delta);
-            this.colorField.extractRenderState(graphics, mouseX, mouseY, delta);
-            this.colorDisplay.extractRenderState(graphics, mouseX, mouseY, delta);
-            this.sliderWidget.extractRenderState(graphics, mouseX, mouseY, delta);
+            this.downButton.extractRenderState(graphics);
+            this.upButton.extractRenderState(graphics);
+            this.colorField.extractRenderState(graphics);
+            this.colorDisplay.extractRenderState(graphics);
+            this.sliderWidget.extractRenderState(graphics);
         }
 
         @Override
@@ -196,7 +195,7 @@ public class ColorStopMapListEntry extends AbstractMapListEntry<Integer, Integer
         }
 
         @Override
-        public @NotNull NarrationPriority narrationPriority() {
+        public @NotNull NarrationPriority narrationPriority(@NonNull NarrationTrigger narrationTrigger) {
             return NarrationPriority.NONE;
         }
 

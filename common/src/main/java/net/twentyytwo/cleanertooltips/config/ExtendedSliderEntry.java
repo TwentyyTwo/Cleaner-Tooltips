@@ -91,10 +91,8 @@ public class ExtendedSliderEntry extends TooltipListEntry<Integer> {
     public void extractRenderState(GuiGraphicsExtractor graphics,
                                    int index, int y, int x,
                                    int entryWidth, int entryHeight,
-                                   int mouseX, int mouseY,
-                                   boolean isHovered,
-                                   float delta) {
-        super.extractRenderState(graphics, index, y, x, entryWidth, entryHeight, mouseX, mouseY, isHovered, delta);
+                                   boolean isHovered) {
+        super.extractRenderState(graphics, index, y, x, entryWidth, entryHeight, isHovered);
 
         this.resetButton.active = this.isEditable() && this.getDefaultValue().isPresent()
                 && this.defaultValue.get() != this.value.get();
@@ -109,8 +107,8 @@ public class ExtendedSliderEntry extends TooltipListEntry<Integer> {
         graphics.text(Minecraft.getInstance().font, this.getDisplayedFieldName().getVisualOrderText(),
                             x, y + 6, this.getPreferredTextColor());
 
-        this.resetButton.extractRenderState(graphics, mouseX, mouseY, delta);
-        this.sliderWidget.extractRenderState(graphics, mouseX, mouseY, delta);
+        this.resetButton.extractRenderState(graphics);
+        this.sliderWidget.extractRenderState(graphics);
     }
 
     protected class Slider extends AbstractExtendedSlider {

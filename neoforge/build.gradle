@@ -11,8 +11,9 @@ repositories {
 dependencies {
     api "me.shedaniel.cloth:cloth-config-neoforge:${cloth_config_version}"
 
-    compileOnly "maven.modrinth:better-combat:3.2.2+26.3-neoforge"
-    compileOnly "maven.modrinth:legendary-tooltips:1.6.3"
+    // Disabled because they aren't available on 26.4+ yet
+    // compileOnly "maven.modrinth:better-combat:3.2.2+26.3-neoforge"
+    // compileOnly "maven.modrinth:legendary-tooltips:1.6.3"
 }
 
 neoForge {

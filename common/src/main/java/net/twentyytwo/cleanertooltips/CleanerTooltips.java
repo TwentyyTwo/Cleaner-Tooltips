@@ -9,7 +9,7 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
@@ -18,7 +18,6 @@ import net.minecraft.world.entity.ai.attributes.Attribute.Sentiment;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
-import net.twentyytwo.cleanertooltips.compat.BetterCombatHandler;
 import net.twentyytwo.cleanertooltips.config.TooltipsConfig.Position;
 import net.twentyytwo.cleanertooltips.config.TooltipsClothConfig;
 import net.twentyytwo.cleanertooltips.config.TooltipsConfig;
@@ -131,7 +130,7 @@ public class CleanerTooltips {
     }
 
     private static void blit(GuiGraphicsExtractor graphics, Identifier location, int x, int y, int size) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, location, x, y, 0, 0, size, size, size, size);
+        graphics.blit(GuiPipeline.TEXTURED, location, x, y, 0, 0, size, size, size, size);
     }
 
     public record IconAttributeComponent(ItemStack stack) implements TooltipComponent {
@@ -177,11 +176,6 @@ public class CleanerTooltips {
 
             AttributeFormattingData miningData = getMiningSpeedData(stack);
             if (miningData != null) builder.put("mainhand", miningData);
-
-            if (BetterCombatHandler.isModLoaded && BetterCombatHandler.hasAttributes(stack)
-                    && modifiers.modifiers().containsKey("mainhand")) {
-                builder.put("mainhand", BetterCombatHandler.getRangeData(stack));
-            }
 
             return new IconAttributeTooltip(stack, builder.build(), durabilityFormatting(stack), anyTextureMissing[0]);
         }
